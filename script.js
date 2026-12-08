@@ -46,12 +46,14 @@ async function loadScheduleData() {
         scheduleData = await response.json();
         console.log('Schedule data loaded:', scheduleData);
         updateDisplay();
+        fitWhatDay();
         
         // Update every minute
-        setInterval(updateDisplay, 60000);
+        setInterval(() => { updateDisplay(); fitWhatDay(); }, 60000);
     } catch (error) {
         console.error('Error loading schedule data:', error);
         whatDay.textContent = 'Error loading schedule';
+        fitWhatDay();
     }
 }
 
@@ -231,8 +233,8 @@ function updateDisplay() {
     const holiday = isHoliday(now, scheduleData);
     if (holiday) {
         document.body.style.backgroundColor = "#ede9d0"
-        whatDay.textContent = `Holiday: ${holiday.name}`;
-        whatPeriod.textContent = "No school today!";
+        whatDay.textContent = holiday.name;
+        whatPeriod.textContent = "Holiday – no school today!";
         
         // Show next school day
         const nextSchoolDay = getNextSchoolDayInfo();
@@ -329,3 +331,20 @@ function updateDisplay() {
 
 // Start the application when page loads
 document.addEventListener('DOMContentLoaded', loadScheduleData);
+
+// Shrink the big headline until its longest word fits on screen.
+// CSS clamp() handles most cases; this catches long names like "Conferences".
+function fitWhatDay() {
+    whatDay.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(whatDay).fontSize);
+    while (whatDay.scrollWidth > whatDay.clientWidth && size > 24) {
+        size *= 0.95;
+        whatDay.style.fontSize = `${size}px`;
+    }
+}
+
+let fitTimer;
+window.addEventListener('resize', () => {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitWhatDay, 100);
+});

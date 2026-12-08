@@ -51,9 +51,14 @@ a{
     font-size: 1.4rem;
 }
 #whatDay{
-    font-size: 8rem;
+    /* Scales with screen width; script.js shrinks it further if a word still doesn't fit */
+    font-size: clamp(2.5rem, 15vw, 8rem);
+    line-height: 1.05;
     margin-top: 18vh;
+    padding: 0 5vw;
     font-weight: bold;
+    overflow-wrap: normal; /* never split a word mid-way */
+    text-wrap: balance;    /* even line lengths for multi-word names */
 }
 #whatPeriod{
     font-size: 2rem;
@@ -106,10 +111,13 @@ a{
         cursor: pointer;
     }
     #whatDay{
-        font-size: 7rem;
         margin-top: 13vh;
-        font-weight: bold;
-        word-wrap: break-word;
+    }
+    #whatPeriod{
+        font-size: 1.5rem;
+    }
+    #nextPeriod{
+        font-size: 1.25rem;
     }
      /* Show hamburger menu on mobile */
     #hamburger {
@@ -147,10 +155,5 @@ a{
     #homeBtn:hover, #aboutBtn:hover, #contactBtn:hover, #calendarBtn:hover {
         background-color: rgba(255, 255, 255, 0.1);
         font-size: 1.2rem;
-    }
-}
-@media screen and (max-width: 480px) {
-    #whatDay{
-        font-size: 5.5rem;
     }
 }
