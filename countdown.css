@@ -52,12 +52,12 @@ a {
 }
 
 #countdown-label-top {
-    font-size: 2rem;
+    font-size: clamp(1.2rem, 5vw, 2rem);
     color: #555;
 }
 
 #countdown-number {
-    font-size: 10rem;
+    font-size: clamp(5rem, 30vw, 10rem);
     font-weight: bold;
     color: #222;
     line-height: 1.1;
@@ -65,7 +65,7 @@ a {
 }
 
 #countdown-label-bottom {
-    font-size: 2rem;
+    font-size: clamp(1.2rem, 5vw, 2rem);
     color: #555;
 }
 
@@ -164,27 +164,7 @@ a {
         display: flex;
     }
 
-    #countdown-number {
-        font-size: 7rem;
-    }
-
-    #countdown-label-top,
-    #countdown-label-bottom {
-        font-size: 1.5rem;
-    }
-
     #progress-container {
         width: 80%;
-    }
-}
-
-@media screen and (max-width: 480px) {
-    #countdown-number {
-        font-size: 5rem;
-    }
-
-    #countdown-label-top,
-    #countdown-label-bottom {
-        font-size: 1.2rem;
     }
 }
